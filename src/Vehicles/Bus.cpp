@@ -1,7 +1,12 @@
 #include "Bus.h"
+#include <cassert>
+
 #include "../Base.h"
 
-Bus::Bus(int people, int max_people, double petrol, double max_petrol) : people(people), max_people(max_people), Vehicle(petrol, max_petrol) {}
+Bus::Bus(int people, int max_people, double petrol, double max_petrol) : people(people), max_people(max_people), Vehicle(petrol, max_petrol)
+{
+	assert(people <= max_people);
+}
 
 int Bus::getPeopleCount() const
 {
@@ -16,6 +21,7 @@ int Bus::getMaxPeople() const
 void Bus::arrive()
 {
 	Vehicle::arrive();
+	Base::addVehicleTypeOnBase<Bus>();
 	Base::addPeopleOnBase(getPeopleCount() + 1); // + 1 driver
 }
 
@@ -36,5 +42,10 @@ bool Bus::leave()
 	{
 		isLeaving = false;
 	}
-	return Vehicle::leave() && isLeaving;
+	isLeaving &= Vehicle::leave();
+	if (isLeaving)
+	{
+		Base::subVehicleTypeOnBase<Bus>();
+	}
+	return isLeaving;
 }
