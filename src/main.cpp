@@ -1,1 +1,6 @@
-int main() {}
+#include "Client.h"
+
+int main()
+{
+	Client::run();
+}

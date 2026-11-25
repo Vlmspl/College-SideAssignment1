@@ -16,13 +16,24 @@ public:
 	static size_t getVehiclesOnBase();
 
 	template<typename T>
-	static size_t getVehicleTypeOnBase();
+	static size_t getVehicleTypeOnBase()
+	{
+		return vehicle_counts[typeid(T)];
+	}
 
 	template<typename T>
-	static void addVehicleTypeOnBase();
+	static void addVehicleTypeOnBase()
+	{
+		++vehicle_counts[typeid(T)];
+		vehicles_on_base++;
+	}
 
 	template<typename T>
-	static void subVehicleTypeOnBase();
+	static void subVehicleTypeOnBase()
+	{
+		--vehicle_counts[typeid(T)];
+		vehicles_on_base--;
+	}
 
 	// 'Petrol' Access functions
 	static double getPetrolOnBase();
@@ -32,6 +43,7 @@ public:
 	static double getGoodsOnBase();
 	static void addGoodsOnBase(const double& amount);
 	static void subGoodsOnBase(const double& amount);
+
 private:
 	//Private fields with recommended values
 	static size_t people_on_base; // 300
@@ -43,3 +55,4 @@ private:
 
 	static double goods_on_base; // 4500
 };
+

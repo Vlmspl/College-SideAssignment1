@@ -21,27 +21,6 @@ size_t Base::getVehiclesOnBase()
 	return vehicles_on_base;
 }
 
-template<typename T>
-size_t Base::getVehicleTypeOnBase()
-{
-	return vehicle_counts[typeid(T)];
-}
-
-template<typename T>
-void Base::addVehicleTypeOnBase()
-{
-	++vehicle_counts[typeid(T)];
-	vehicles_on_base++;
-}
-
-template<typename T>
-void Base::subVehicleTypeOnBase()
-{
-	--vehicle_counts[typeid(T)];
-	vehicles_on_base--;
-}
-
-
 double Base::getPetrolOnBase()
 {
 	return petrol_on_base;
@@ -67,3 +46,9 @@ void Base::subGoodsOnBase(const double& amount)
 {
 	goods_on_base -= amount;
 }
+
+size_t Base::people_on_base = 0;
+size_t Base::vehicles_on_base = 0;
+std::unordered_map<std::type_index, std::size_t> Base::vehicle_counts;
+double Base::petrol_on_base = 0;
+double Base::goods_on_base = 0;
