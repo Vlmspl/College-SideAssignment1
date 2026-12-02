@@ -21,7 +21,7 @@ double Truck::getMaxLoad() const
 void Truck::arrive()
 {
 	Vehicle::arrive();
-	Base::addVehicleTypeOnBase<Truck>();
+	Base::addVehicleTypeOnBase<Truck>(1);
 	Base::addGoodsOnBase(load);
 }
 
@@ -50,7 +50,7 @@ bool Truck::leave()
 	isLeaving &= Vehicle::leave();
 	if (isLeaving)
 	{
-		Base::subVehicleTypeOnBase<Truck>();
+		Base::subVehicleTypeOnBase<Truck>(1);
 	}
 
 	return isLeaving;

@@ -21,7 +21,7 @@ int Bus::getMaxPeople() const
 void Bus::arrive()
 {
 	Vehicle::arrive();
-	Base::addVehicleTypeOnBase<Bus>();
+	Base::addVehicleTypeOnBase<Bus>(1);
 	Base::addPeopleOnBase(getPeopleCount() + 1); // + 1 driver
 }
 
@@ -45,7 +45,7 @@ bool Bus::leave()
 	isLeaving &= Vehicle::leave();
 	if (isLeaving)
 	{
-		Base::subVehicleTypeOnBase<Bus>();
+		Base::subVehicleTypeOnBase<Bus>(1);
 	}
 	return isLeaving;
 }

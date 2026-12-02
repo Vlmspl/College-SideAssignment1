@@ -22,21 +22,25 @@ public:
 	}
 
 	template<typename T>
-	static void addVehicleTypeOnBase()
+	static void addVehicleTypeOnBase(const size_t& amount)
 	{
-		++vehicle_counts[typeid(T)];
-		vehicles_on_base++;
+		vehicle_counts[typeid(T)] += amount;
+		vehicles_on_base += amount;
 	}
 
 	template<typename T>
-	static void subVehicleTypeOnBase()
+	static void subVehicleTypeOnBase(const size_t& amount)
 	{
-		--vehicle_counts[typeid(T)];
-		vehicles_on_base--;
+		if (getVehicleTypeOnBase<T>() >= amount)
+		{
+			vehicle_counts[typeid(T)] -= amount;
+			vehicles_on_base -= amount;
+		}
 	}
 
 	// 'Petrol' Access functions
 	static double getPetrolOnBase();
+	static void addPetrolOnBase(const double& amount);
 	static void subPetrolOnBase(const double& amount);
 
 	// 'Goods' Access functions

@@ -21,6 +21,11 @@ size_t Base::getVehiclesOnBase()
 	return vehicles_on_base;
 }
 
+void Base::addPetrolOnBase(const double& amount)
+{
+	petrol_on_base += amount;
+}
+
 double Base::getPetrolOnBase()
 {
 	return petrol_on_base;
