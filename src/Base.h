@@ -9,6 +9,7 @@ class Base {
 public:
 	// 'People' Access functions
 	static size_t getPeopleOnBase();
+	static void setPeopleOnBase(const size_t& amount);
 	static void addPeopleOnBase(const size_t& amount);
 	static void subPeopleOnBase(const size_t& amount);
 
@@ -19,6 +20,14 @@ public:
 	static size_t getVehicleTypeOnBase()
 	{
 		return vehicle_counts[typeid(T)];
+	}
+
+	template<typename T>
+	static void setVehicleTypeOnBase(const size_t& amount)
+	{
+		vehicles_on_base -= getVehicleTypeOnBase<T>();
+		vehicle_counts[typeid(T)] = amount;
+		vehicles_on_base += amount;
 	}
 
 	template<typename T>
@@ -40,11 +49,13 @@ public:
 
 	// 'Petrol' Access functions
 	static double getPetrolOnBase();
+	static void setPetrolOnBase(const double& amount);
 	static void addPetrolOnBase(const double& amount);
 	static void subPetrolOnBase(const double& amount);
 
 	// 'Goods' Access functions
 	static double getGoodsOnBase();
+	static void setGoodsOnBase(const double& amount);
 	static void addGoodsOnBase(const double& amount);
 	static void subGoodsOnBase(const double& amount);
 

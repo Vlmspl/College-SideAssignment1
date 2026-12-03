@@ -8,6 +8,13 @@ enum CommandCallback
 	PROGRAM_EXIT
 };
 
+enum Mode
+{
+	SET,
+	ADD,
+	SUBTRACT,
+};
+
 class Commands {
 public:
 	static void registerCommands();
